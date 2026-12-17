@@ -1,0 +1,59 @@
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: restaurante-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "3308:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - restaurante-network
+
+  servicio-ingredientes:
+    build: ./servicioIngredientes
+    container_name: servicioIngredientes
+    ports:
+      - "9092:9002"
+    environment:
+      DB_HOST: mysql
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - restaurante-network
+
+  servicio-platos:
+    build: ./servicioPlatos
+    container_name: servicioPlatos
+    ports:
+      - "9091:9001"
+    environment:
+      DB_HOST: mysql
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      INGREDIENTES_URL: http://servicio-ingredientes:9002
+    depends_on:
+      mysql:
+        condition: service_healthy
+      servicio-ingredientes:
+        condition: service_started
+    networks:
+      - restaurante-network
+
+volumes:
+  mysql-data:
+
+networks:
+  restaurante-network:
+    driver: bridge

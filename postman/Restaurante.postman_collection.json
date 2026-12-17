@@ -1,0 +1,546 @@
+{
+  "info": {
+    "_postman_id": "35d7f5a6-b20d-41a3-9df7-f493b10d2672",
+    "name": "Restaurante",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52073516",
+    "_collection_link": "https://go.postman.co/collection/52073516-35d7f5a6-b20d-41a3-9df7-f493b10d2672?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Plato",
+      "item": [
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombre\": \"Pollo al horno\",\r\n    \"precio\": 15.5,\r\n    \"descripcion\": \"Pollo al horno con papas\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localPlatoUrl}}/crear",
+              "host": [
+                "{{localPlatoUrl}}"
+              ],
+              "path": [
+                "crear"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TraerPlatos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localPlatoUrl}}/buscar",
+              "host": [
+                "{{localPlatoUrl}}"
+              ],
+              "path": [
+                "buscar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TraerUnPlato",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localPlatoUrl}}/buscar/10",
+              "host": [
+                "{{localPlatoUrl}}"
+              ],
+              "path": [
+                "buscar",
+                "10"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borrar",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{localPlatoUrl}}/borrar/5",
+              "host": [
+                "{{localPlatoUrl}}"
+              ],
+              "path": [
+                "borrar",
+                "5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Editar",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"idPlato\": 6,\r\n    \"nombre\": \"Fideos a la Italiana\",\r\n    \"precio\": 13.5,\r\n    \"descripcion\": \"PLato sofisticado, con una preparacion mas elaborada\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localPlatoUrl}}/editar/6",
+              "host": [
+                "{{localPlatoUrl}}"
+              ],
+              "path": [
+                "editar",
+                "6"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Ingrediente",
+      "item": [
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombreIngrediente\": \"Lechuga\",\r\n    \"listaPlatos\": [\r\n        \"Ensalada mixta\",\r\n        \"Hamburguesa\"\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localIngredienteUrl}}/crear",
+              "host": [
+                "{{localIngredienteUrl}}"
+              ],
+              "path": [
+                "crear"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TraerUnIngrediente",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombreIngrediente\":\"Milanesa\",\r\n    \"listaPlatos\":[\"Milanesa con papas fritas\",\r\n                \"Milanesa a la Napolitana\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localIngredienteUrl}}/buscar/4",
+              "host": [
+                "{{localIngredienteUrl}}"
+              ],
+              "path": [
+                "buscar",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TraerIngredientes",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombreIngrediente\":\"Milanesa\",\r\n    \"listaPlatos\":[\"Milanesa con papas fritas\",\r\n                \"Milanesa a la Napolitana\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localIngredienteUrl}}/buscar",
+              "host": [
+                "{{localIngredienteUrl}}"
+              ],
+              "path": [
+                "buscar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borrar",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{localIngredienteUrl}}/eliminar/2",
+              "host": [
+                "{{localIngredienteUrl}}"
+              ],
+              "path": [
+                "eliminar",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Editar",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombreIngrediente\": \"Carne\",\r\n    \"listaPlatos\": [\r\n        \"Milanesa\",\r\n        \"Hamburguesa\",\r\n        \"Bife con papas\"\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{localIngredienteUrl}}/editar/4",
+              "host": [
+                "{{localIngredienteUrl}}"
+              ],
+              "path": [
+                "editar",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TraerPlatosPorIngrediente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{localIngredienteUrl}}/buscar/plato/Papas fritas",
+              "host": [
+                "{{localIngredienteUrl}}"
+              ],
+              "path": [
+                "buscar",
+                "plato",
+                "Papas fritas"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Docker",
+      "item": [
+        {
+          "name": "IngredienteDocker",
+          "item": [
+            {
+              "name": "Crear",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"nombreIngrediente\": \"Lechuga\",\r\n    \"listaPlatos\": [\r\n        \"Ensalada mixta\",\r\n        \"Hamburguesa\"\r\n    ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{dockerIngredienteUrl}}/crear",
+                  "host": [
+                    "{{dockerIngredienteUrl}}"
+                  ],
+                  "path": [
+                    "crear"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "TraerUnIngrediente",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"nombreIngrediente\":\"Milanesa\",\r\n    \"listaPlatos\":[\"Milanesa con papas fritas\",\r\n                \"Milanesa a la Napolitana\"]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "text"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{dockerIngredienteUrl}}/buscar/4",
+                  "host": [
+                    "{{dockerIngredienteUrl}}"
+                  ],
+                  "path": [
+                    "buscar",
+                    "4"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "TraerIngredientes",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"nombreIngrediente\":\"Milanesa\",\r\n    \"listaPlatos\":[\"Milanesa con papas fritas\",\r\n                \"Milanesa a la Napolitana\"]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "text"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{dockerIngredienteUrl}}/buscar",
+                  "host": [
+                    "{{dockerIngredienteUrl}}"
+                  ],
+                  "path": [
+                    "buscar"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Borrar",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{dockerIngredienteUrl}}/eliminar/2",
+                  "host": [
+                    "{{dockerIngredienteUrl}}"
+                  ],
+                  "path": [
+                    "eliminar",
+                    "2"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Editar",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"nombreIngrediente\": \"Carne\",\r\n    \"listaPlatos\": [\r\n        \"Milanesa\",\r\n        \"Hamburguesa\",\r\n        \"Bife con papas\"\r\n    ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{dockerIngredienteUrl}}/editar/4",
+                  "host": [
+                    "{{dockerIngredienteUrl}}"
+                  ],
+                  "path": [
+                    "editar",
+                    "4"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "TraerPlatosPorIngrediente",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{dockerIngredienteUrl}}/buscar/plato/Papas fritas",
+                  "host": [
+                    "{{dockerIngredienteUrl}}"
+                  ],
+                  "path": [
+                    "buscar",
+                    "plato",
+                    "Papas fritas"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "PlatoDocker",
+          "item": [
+            {
+              "name": "Crear",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"nombre\": \"Pollo al horno\",\r\n    \"precio\": 15.5,\r\n    \"descripcion\": \"Pollo al horno con papas\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{dockerPlatoUrl}}/crear",
+                  "host": [
+                    "{{dockerPlatoUrl}}"
+                  ],
+                  "path": [
+                    "crear"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "TraerPlatos",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{dockerPlatoUrl}}/buscar",
+                  "host": [
+                    "{{dockerPlatoUrl}}"
+                  ],
+                  "path": [
+                    "buscar"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "TraerUnPlato",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{dockerPlatoUrl}}/buscar/10",
+                  "host": [
+                    "{{dockerPlatoUrl}}"
+                  ],
+                  "path": [
+                    "buscar",
+                    "10"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Borrar",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{dockerPlatoUrl}}/borrar/5",
+                  "host": [
+                    "{{dockerPlatoUrl}}"
+                  ],
+                  "path": [
+                    "borrar",
+                    "5"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Editar",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"idPlato\": 6,\r\n    \"nombre\": \"Fideos a la Italiana\",\r\n    \"precio\": 13.5,\r\n    \"descripcion\": \"PLato sofisticado, con una preparacion mas elaborada\"\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{dockerPlatoUrl}}/editar/6",
+                  "host": [
+                    "{{dockerPlatoUrl}}"
+                  ],
+                  "path": [
+                    "editar",
+                    "6"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
