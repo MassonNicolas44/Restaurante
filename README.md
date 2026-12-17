@@ -349,24 +349,24 @@ A continuación se presentan algunas pruebas realizadas mediante Postman para de
 
 Consulta de todos los platos registrados en el sistema.
 
-![Servicio Platos](\screenshots/Platos.png)
-![Servicio Platos](\screenshots/Platos(2).png)
-![Servicio Platos](\screenshots/Platos(3).png)
-![Servicio Platos](\screenshots/Platos(4).png)
+![Servicio Platos](/screenshots/Platos.png)
+![Servicio Platos](/screenshots/Platos(2).png)
+![Servicio Platos](/screenshots/Platos(3).png)
+![Servicio Platos](/screenshots/Platos(4).png)
 
 ### Servicio Ingredientes
 
 Consulta de todos los ingredientes disponibles en el sistema.
 
-![Servicio Ingredientes](\screenshots/Ingredientes.png)
-![Servicio Ingredientes](\screenshots/Ingredientes(2).png)
+![Servicio Ingredientes](/screenshots/Ingredientes.png)
+![Servicio Ingredientes](/screenshots/Ingredientes(2).png)
 
 ### Búsqueda de platos por ingredientes
 
 Consulta de los platos asociados a los ingredientes, permitiendo comprobar la información almacenada y la relación entre ambos microservicios.
 
-![Búsqueda de platos por ingredientes](\screenshots/BuscarPlatoPorIngrediente.png)
-![Búsqueda de platos por ingredientes](\screenshots/BuscarPlatoPorIngrediente(2).png)
+![Búsqueda de platos por ingredientes](/screenshots/BuscarPlatoPorIngrediente.png)
+![Búsqueda de platos por ingredientes](/screenshots/BuscarPlatoPorIngrediente(2).png)
 
 ## 👨‍💻 Autor
 
